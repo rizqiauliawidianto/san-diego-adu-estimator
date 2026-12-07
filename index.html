@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>San Diego ADU Cost &amp; Rental ROI Estimator | Concept for West Coast Building &amp; Design</title>
-  <meta name="description" content="Interactive San Diego ADU build cost and rental payback estimator built as a concept prototype for West Coast Building & Design." />
+  <title>San Diego ADU Cost, Financing &amp; Rental ROI Estimator | Concept for West Coast Building &amp; Design</title>
+  <meta name="description" content="Interactive San Diego ADU build cost, HELOC vs Loan monthly cash flow, California 750 sq ft impact-fee check, and rental ROI estimator built for West Coast Building & Design." />
   <meta name="author" content="Rizqi Aulia Widianto" />
   <meta name="theme-color" content="#0E4B82" />
   <link rel="canonical" href="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230E4B82'/%3E%3Cpath%20d='M14%2034L32%2018l18%2016v16H14V34z'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='4.5'%20stroke-linejoin='round'/%3E%3Crect%20x='27'%20y='36'%20width='10'%20height='14'%20fill='%23F2A93B'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="San Diego ADU Cost &amp; Rental ROI Estimator" />
-  <meta property="og:description" content="Interactive turnkey build range, California 750 sq ft impact-fee check, and San Diego rental payback calculator." />
+  <meta property="og:title" content="San Diego ADU Cost, Financing &amp; Rental ROI Estimator" />
+  <meta property="og:description" content="Compare turnkey build ranges, Cash vs HELOC vs 30-Yr Loan monthly cash flow, California 750 sq ft fee exemption, and San Diego neighborhood rent yields." />
   <meta property="og:url" content="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/" />
   <meta property="og:image" content="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -27,6 +27,7 @@
       --amber: #9E6208;
       --amber-bg: #FEF4E2;
       --amber-bar: #E89B24;
+      --teal: #0F6B75;
       --ink: #15202B;
       --ink2: #425263;
       --ink3: #526273;
@@ -35,6 +36,8 @@
       --control-border-hover: #3D4E60;
       --ok: #136B42;
       --ok-bg: #E3F4EC;
+      --bad: #B42318;
+      --bad-bg: #FDECEA;
       --focus: #0E4B82;
       --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
       --serif: Georgia, "Iowan Old Style", serif;
@@ -61,18 +64,6 @@
     a[href], button, input, label { cursor: pointer; }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
     .concept-bar {
       background: var(--navy-dark);
       color: #E8F1FA;
@@ -81,7 +72,7 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     }
     .concept-bar-inner {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -92,7 +83,6 @@
     .concept-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       background: rgba(232, 155, 36, 0.22);
       color: #FFD993;
       padding: 2px 8px;
@@ -100,6 +90,7 @@
       font-family: var(--mono);
       font-size: 0.72rem;
       font-weight: 700;
+      margin-right: 6px;
     }
     .concept-links {
       display: inline-flex;
@@ -114,7 +105,7 @@
       border-bottom: 1px solid var(--line);
     }
     .wrap {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 22px;
     }
@@ -171,28 +162,26 @@
     }
     .phone-link:hover { background: var(--surface-2); border-color: var(--control-border-hover); }
 
-    .hero {
-      padding: 36px 0 26px;
-    }
+    .hero { padding: 34px 0 24px; }
     h1 {
       margin: 0 0 10px;
       font-family: var(--serif);
-      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      font-size: clamp(1.8rem, 3.6vw, 2.65rem);
       line-height: 1.12;
       font-weight: 400;
       letter-spacing: -0.02em;
-      max-width: 780px;
+      max-width: 820px;
+      text-wrap: balance;
     }
     .hero-sub {
       margin: 0;
       color: var(--ink2);
-      max-width: 700px;
+      max-width: 740px;
       font-size: 0.96875rem;
     }
 
-    /* Preset floor plans from West Coast Building & Design */
     .presets-wrap {
-      margin-top: 20px;
+      margin-top: 18px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -200,7 +189,7 @@
     .presets-label {
       font-family: var(--mono);
       font-size: 0.75rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink3);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -228,10 +217,10 @@
       color: #FFFFFF;
     }
 
-    /* Main two-column calculator layout */
+    /* Main two-column calculator */
     .calc-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 24px;
       align-items: start;
       padding-bottom: 56px;
@@ -243,13 +232,13 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
     .step-block {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding-bottom: 20px;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
     .step-block:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -268,24 +257,19 @@
     }
     .step-val {
       font-family: var(--mono);
-      font-size: 0.9375rem;
+      font-size: 0.90625rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: var(--navy);
     }
 
-    /* Type & finish option cards */
     .opt-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
-    .opt-grid.three {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .opt-grid.four {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    .opt-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .opt-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .opt-btn {
       min-height: 52px;
       padding: 10px 12px;
@@ -306,9 +290,8 @@
       box-shadow: inset 0 0 0 1px var(--navy);
     }
     .opt-btn strong { font-size: 0.875rem; color: var(--ink); }
-    .opt-btn span { font-size: 0.75rem; color: var(--ink3); font-family: var(--mono); }
+    .opt-btn span { font-size: 0.74rem; color: var(--ink3); font-family: var(--mono); }
 
-    /* Range sliders */
     input[type="range"] {
       width: 100%;
       height: 8px;
@@ -335,12 +318,7 @@
     .fee-badge.exempt { background: var(--ok-bg); color: var(--ok); }
     .fee-badge.standard { background: var(--amber-bg); color: var(--amber); }
 
-    /* Checkboxes */
-    .check-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .check-list { display: flex; flex-direction: column; gap: 9px; }
     .check-row {
       display: flex;
       align-items: center;
@@ -372,10 +350,10 @@
       white-space: nowrap;
     }
 
-    /* Right sticky estimate & ROI summary panel */
+    /* Right sticky summary panel */
     .summary-card {
       position: sticky;
-      top: 20px;
+      top: 18px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-top: 4px solid var(--navy);
@@ -383,11 +361,11 @@
       padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
     .est-kicker {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--ink3);
       text-transform: uppercase;
@@ -396,22 +374,50 @@
     .est-range {
       margin: 4px 0 0;
       font-family: var(--serif);
-      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      font-size: clamp(1.65rem, 2.7vw, 2.1rem);
       line-height: 1.15;
       color: var(--navy-dark);
       font-variant-numeric: tabular-nums;
     }
     .est-meta {
-      margin-top: 6px;
+      margin-top: 5px;
       font-size: 0.84375rem;
       color: var(--ink2);
+    }
+
+    /* Visual cost allocation bar */
+    .alloc-bar {
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-2);
+    }
+    .alloc-build { background: var(--navy); transition: width 220ms var(--ease); }
+    .alloc-permits { background: var(--amber-bar); transition: width 220ms var(--ease); }
+    .alloc-site { background: var(--teal); transition: width 220ms var(--ease); }
+    .alloc-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--ink2);
+      font-family: var(--mono);
+    }
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: middle;
     }
 
     .ledger {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 14px;
+      gap: 7px;
+      padding: 13px 14px;
       border-radius: var(--r-s);
       background: var(--bg);
       border: 1px solid var(--line);
@@ -421,14 +427,14 @@
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 7px;
+      padding-bottom: 6px;
       border-bottom: 1px solid var(--line);
     }
     .ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .ledger-k { color: var(--ink2); }
     .ledger-v { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
 
-    /* Rental ROI sub-panel */
+    /* Financing & San Diego Rental Cash-Flow Box */
     .roi-box {
       padding: 16px;
       border-radius: var(--r-s);
@@ -438,13 +444,68 @@
       flex-direction: column;
       gap: 12px;
     }
+    .fin-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      background: rgba(14, 75, 130, 0.08);
+      padding: 4px;
+      border-radius: var(--r-s);
+    }
+    .fin-tab {
+      min-height: 38px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.78125rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      transition: background 140ms var(--ease), color 140ms var(--ease);
+    }
+    .fin-tab[aria-pressed="true"] {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+    .hood-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hood-btn {
+      min-height: 34px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid #B5CEE5;
+      background: var(--surface);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+    .hood-btn[aria-pressed="true"] {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+      color: #FFFFFF;
+    }
     .roi-head {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 8px;
     }
-    .roi-head strong { font-size: 0.90625rem; color: var(--navy-dark); }
+    .roi-head strong { font-size: 0.875rem; color: var(--navy-dark); }
+    .cashflow-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 0.84375rem;
+      font-weight: 700;
+    }
+    .cashflow-banner.pos { background: var(--ok-bg); color: var(--ok); }
+    .cashflow-banner.neg { background: var(--bad-bg); color: var(--bad); }
+    .cashflow-banner b { font-family: var(--mono); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+
     .roi-metrics {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -456,14 +517,20 @@
       border-radius: 6px;
       padding: 8px 10px;
     }
-    .metric small { display: block; font-size: 0.72rem; color: var(--ink3); }
-    .metric b { font-family: var(--mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .metric small { display: block; font-size: 0.71rem; color: var(--ink3); }
+    .metric b { font-family: var(--mono); font-size: 0.90625rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .tax-note {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--ink2);
+      line-height: 1.4;
+    }
 
-    /* Actions */
-    .cta-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .cta-stack { display: flex; flex-direction: column; gap: 9px; }
+    .cta-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
     .btn-primary {
       min-height: 46px;
@@ -483,12 +550,12 @@
     .btn-primary:hover { background: var(--navy-dark); }
     .btn-secondary {
       min-height: 44px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: var(--r-s);
       border: 1px solid var(--control-border);
       background: var(--surface);
       color: var(--ink);
-      font-size: 0.875rem;
+      font-size: 0.84375rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
@@ -504,7 +571,7 @@
     }
     .disclaimer {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--ink3);
       line-height: 1.45;
     }
@@ -524,15 +591,21 @@
     }
     .foot-inner a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
 
-    @media (max-width: 900px) {
+    @media (max-width: 920px) {
       .calc-grid { grid-template-columns: 1fr; }
       .summary-card { position: static; }
     }
     @media (max-width: 560px) {
       .wrap { padding: 0 16px; }
       .opt-grid, .opt-grid.three, .opt-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .roi-metrics { grid-template-columns: 1fr; }
+      .roi-metrics, .cta-row-2 { grid-template-columns: 1fr; }
       .card, .summary-card { padding: 18px; }
+    }
+    @media print {
+      .concept-bar, .presets-wrap, .cta-stack, footer, .phone-link { display: none !important; }
+      body { background: #FFFFFF; }
+      .calc-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .card, .summary-card { border: 1px solid #CCC; box-shadow: none; }
     }
   </style>
 </head>
@@ -553,7 +626,7 @@
         <span class="brand-mark" aria-hidden="true">WC</span>
         <span>
           <span class="brand-name">West Coast Building &amp; Design</span><br />
-          <span class="brand-sub">San Diego ADU &amp; Companion Unit Estimator</span>
+          <span class="brand-sub">San Diego ADU Cost, Financing &amp; Rental ROI Estimator</span>
         </span>
       </a>
       <div class="nav-cta">
@@ -564,13 +637,13 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <h1>Estimate your San Diego ADU build cost and monthly rental payback in 30 seconds.</h1>
+      <h1>Estimate your San Diego ADU cost, monthly financing, and rental cash flow in 30 seconds.</h1>
       <p class="hero-sub">
-        Pick one of West Coast Building &amp; Design's floor plans below or adjust square footage, build type, and finish tier to get a realistic San Diego planning range before booking your site visit with Rene Rivera.
+        Start from West Coast Building &amp; Design's actual floor plans or customize square footage, lot slope, and financing (Cash, HELOC, or 30-Yr Loan) before booking your site visit with Rene Rivera.
       </p>
 
       <div class="presets-wrap">
-        <span class="presets-label">Quick-load floor plan presets</span>
+        <span class="presets-label">Quick-load West Coast floor plans</span>
         <div class="presets-row" role="group" aria-label="Floor plan presets">
           <button type="button" class="preset-btn" data-preset="friant" aria-pressed="false">Friant Residence (579 sq ft · 2bd)</button>
           <button type="button" class="preset-btn" data-preset="ceja" aria-pressed="true">Ceja ADU (800 sq ft · 2bd)</button>
@@ -581,7 +654,7 @@
     </section>
 
     <section class="calc-grid" aria-label="ADU cost and rental ROI calculator">
-      <!-- Left: Interactive configuration -->
+      <!-- Left: Configuration -->
       <div class="card">
         <div class="step-block">
           <div class="step-head">
@@ -620,13 +693,13 @@
             <span>1,200 sq ft (Max)</span>
           </div>
           <div class="fee-badge standard" id="feeBadge" role="status" aria-live="polite">
-            750+ sq ft: Proportional San Diego development impact fees apply (est. $3,500-$8,500).
+            750+ sq ft: Proportional San Diego impact fees apply (est. $3,500-$8,500).
           </div>
         </div>
 
         <div class="step-block">
           <div class="step-head">
-            <h2 class="step-title">3. Layout &amp; Finish Level</h2>
+            <h2 class="step-title">3. Layout, Finish &amp; Lot Condition</h2>
           </div>
           <div class="opt-grid four" role="group" aria-label="Bedroom count">
             <button type="button" class="opt-btn" data-beds="0" aria-pressed="false"><strong>Studio</strong><span>1 Bath</span></button>
@@ -638,6 +711,16 @@
             <button type="button" class="opt-btn" data-finish="standard" aria-pressed="false"><strong>Value Standard</strong><span>1.00x base</span></button>
             <button type="button" class="opt-btn" data-finish="mid" aria-pressed="true"><strong>Coastal Mid-Range</strong><span>1.10x base</span></button>
             <button type="button" class="opt-btn" data-finish="custom" aria-pressed="false"><strong>Custom Upgrade</strong><span>1.22x base</span></button>
+          </div>
+          <div class="opt-grid" role="group" aria-label="San Diego lot slope condition">
+            <button type="button" class="opt-btn" data-lot="flat" aria-pressed="true">
+              <strong>Flat / Easy Access Lot</strong>
+              <span>Standard slab prep</span>
+            </button>
+            <button type="button" class="opt-btn" data-lot="sloped" aria-pressed="false">
+              <strong>Sloped / Hillside Lot</strong>
+              <span>+$15k-$28k grading &amp; retaining</span>
+            </button>
           </div>
         </div>
 
@@ -656,7 +739,7 @@
             <label class="check-row">
               <span class="check-left">
                 <input type="checkbox" id="optUtilities" checked />
-                <span>Utility Trenching &amp; Separate Electrical Sub-Panel</span>
+                <span>Utility Trenching &amp; Separate Sub-Panel</span>
               </span>
               <span class="check-cost">+$9k-$14k</span>
             </label>
@@ -671,12 +754,25 @@
         </div>
       </div>
 
-      <!-- Right: Live Sticky Estimate & San Diego Rental ROI -->
-      <aside class="summary-card" aria-label="Live build estimate and rental ROI">
+      <!-- Right: Live Sticky Estimate, Financing & Cash Flow -->
+      <aside class="summary-card" aria-label="Live build estimate, financing, and rental cash flow">
         <div>
           <div class="est-kicker">Estimated Turnkey Range (San Diego)</div>
-          <p class="est-range" id="totalRange" aria-live="polite">$293,600 - $377,000</p>
+          <p class="est-range" id="totalRange" aria-live="polite">$297,100 - $385,500</p>
           <div class="est-meta" id="timelineLabel">Estimated design + build timeline: 7-10 months</div>
+        </div>
+
+        <div>
+          <div class="alloc-bar" aria-hidden="true">
+            <span class="alloc-build" id="barBuild" style="width:86%"></span>
+            <span class="alloc-permits" id="barPermits" style="width:7%"></span>
+            <span class="alloc-site" id="barSite" style="width:7%"></span>
+          </div>
+          <div class="alloc-legend" style="margin-top:6px;">
+            <span><i class="dot" style="background:var(--navy)"></i>Build</span>
+            <span><i class="dot" style="background:var(--amber-bar)"></i>Plans &amp; Fees</span>
+            <span><i class="dot" style="background:var(--teal)"></i>Site &amp; Solar</span>
+          </div>
         </div>
 
         <div class="ledger" aria-label="Cost breakdown">
@@ -689,41 +785,72 @@
             <span class="ledger-v" id="bkPermits">$17,500 - $26,500</span>
           </div>
           <div class="ledger-row">
-            <span class="ledger-k">Utilities &amp; solar</span>
+            <span class="ledger-k">Sitework, utilities &amp; solar</span>
             <span class="ledger-v" id="bkSite">$20,000 - $29,000</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Est. property equity lift (SD comps)</span>
+            <span class="ledger-v" id="bkEquity">+$320,000 - $415,000</span>
           </div>
         </div>
 
         <div class="roi-box">
           <div class="roi-head">
-            <label for="rentRange"><strong>San Diego Rental ROI Estimator</strong></label>
+            <strong>Financing &amp; Monthly Cash Flow</strong>
             <span class="step-val" id="rentLabel">$3,100 / mo</span>
           </div>
-          <input type="range" id="rentRange" min="1500" max="5000" step="50" value="3100" />
+
+          <div class="fin-tabs" role="group" aria-label="Financing method">
+            <button type="button" class="fin-tab" data-fin="cash" aria-pressed="false">100% Cash</button>
+            <button type="button" class="fin-tab" data-fin="heloc" aria-pressed="true">HELOC (8.0% IO)</button>
+            <button type="button" class="fin-tab" data-fin="loan" aria-pressed="false">30-Yr (7.25%)</button>
+          </div>
+
+          <div class="hood-row" role="group" aria-label="San Diego area rent benchmark">
+            <button type="button" class="hood-btn" data-hood="coastal" aria-pressed="false">Coastal / PB / La Jolla</button>
+            <button type="button" class="hood-btn" data-hood="metro" aria-pressed="true">North Park / Central</button>
+            <button type="button" class="hood-btn" data-hood="suburban" aria-pressed="false">East / South Bay</button>
+          </div>
+
+          <label for="rentRange" class="sr-only">Projected monthly rent</label>
+          <input type="range" id="rentRange" min="1500" max="5400" step="50" value="3100" />
+
+          <div class="cashflow-banner pos" id="cashflowBanner" aria-live="polite">
+            <span id="cashflowLabel">Est. Net Monthly Cash Flow</span>
+            <b id="cashflowNum">+$160 / mo</b>
+          </div>
+
           <div class="roi-metrics">
             <div class="metric">
-              <small>Gross / Year</small>
-              <b id="roiGross">$37,200</b>
+              <small id="payLabel">HELOC Interest</small>
+              <b id="roiDebt">$2,275/mo</b>
             </div>
             <div class="metric">
-              <small>Est. Net Yield</small>
-              <b id="roiYield">9.4%</b>
+              <small>Tax + Vac + Maint</small>
+              <b id="roiOps">$665/mo</b>
             </div>
             <div class="metric">
-              <small>Payback (Mid)</small>
-              <b id="roiPayback">10.6 yrs</b>
+              <small id="yieldLabel">Est. Payback</small>
+              <b id="roiPayback">11.5 yrs</b>
             </div>
           </div>
+
+          <p class="tax-note">
+            Operating deduction models 5% vacancy, ~1% annual maintenance/insurance, and CA Prop 13 supplemental property tax (~1.1% on the ADU build cost only; your primary home assessment stays untouched).
+          </p>
         </div>
 
         <div class="cta-stack">
           <a class="btn-primary" id="emailEstimateLink" href="mailto:westcoastbuildinganddesign@gmail.com">Email This Estimate to Rene Rivera</a>
-          <button type="button" class="btn-secondary" id="copyBriefBtn">Copy Project Summary</button>
+          <div class="cta-row-2">
+            <button type="button" class="btn-secondary" id="copyBriefBtn">Copy Project Brief</button>
+            <button type="button" class="btn-secondary" id="printBtn">Print / Save PDF</button>
+          </div>
           <div class="copy-status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true"></div>
         </div>
 
         <p class="disclaimer">
-          Illustrative San Diego planning ranges only (not a binding contractor bid). Final pricing depends on lot slope, soil/foundation conditions, utility run distance, and City of San Diego plan check.
+          Illustrative San Diego planning ranges only (not a binding contractor bid or loan offer). Final pricing depends on site survey, utility distance, and City of San Diego plan check.
         </p>
       </aside>
     </section>
@@ -753,6 +880,7 @@
         custom:   { label: "Custom Upgrade", mult: 1.22 }
       };
 
+      const HOOD_MULT = { coastal: 1.18, metro: 1.00, suburban: 0.88 };
       const BED_RENTS = { 0: 1950, 1: 2450, 2: 3100, 3: 3850 };
 
       const PRESETS = {
@@ -767,14 +895,17 @@
         sqft: 800,
         beds: 2,
         finish: "mid",
+        lot: "flat",
         permits: true,
         utilities: true,
         solar: true,
+        fin: "heloc",
+        hood: "metro",
         rent: 3100,
         presetName: "Ceja ADU"
       };
 
-      const fmtUSD = (n) => "$" + Math.round(n / 100) * 100 === "$0" ? "$0" : "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
+      const fmtUSD = (n) => "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
       const fmtExact = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
       const sqftRange = document.getElementById("sqftRange");
@@ -788,16 +919,30 @@
       const rentLabel = document.getElementById("rentLabel");
       const totalRange = document.getElementById("totalRange");
       const timelineLabel = document.getElementById("timelineLabel");
+      const barBuild = document.getElementById("barBuild");
+      const barPermits = document.getElementById("barPermits");
+      const barSite = document.getElementById("barSite");
       const bkSqft = document.getElementById("bkSqft");
       const bkBuild = document.getElementById("bkBuild");
       const bkPermits = document.getElementById("bkPermits");
       const bkSite = document.getElementById("bkSite");
-      const roiGross = document.getElementById("roiGross");
-      const roiYield = document.getElementById("roiYield");
+      const bkEquity = document.getElementById("bkEquity");
+      const cashflowBanner = document.getElementById("cashflowBanner");
+      const cashflowLabel = document.getElementById("cashflowLabel");
+      const cashflowNum = document.getElementById("cashflowNum");
+      const payLabel = document.getElementById("payLabel");
+      const roiDebt = document.getElementById("roiDebt");
+      const roiOps = document.getElementById("roiOps");
+      const yieldLabel = document.getElementById("yieldLabel");
       const roiPayback = document.getElementById("roiPayback");
       const emailLink = document.getElementById("emailEstimateLink");
       const copyBtn = document.getElementById("copyBriefBtn");
+      const printBtn = document.getElementById("printBtn");
       const copyStatus = document.getElementById("copyStatus");
+
+      function suggestedRent() {
+        return Math.round((BED_RENTS[state.beds] * HOOD_MULT[state.hood]) / 50) * 50;
+      }
 
       function compute() {
         const t = TYPES[state.type];
@@ -810,23 +955,60 @@
         const permLow = (state.permits ? 14000 : 0) + impactLow;
         const permHigh = (state.permits ? 18000 : 0) + impactHigh;
 
-        const siteLow = (state.utilities ? 9000 : 0) + (state.solar ? 11000 : 0);
-        const siteHigh = (state.utilities ? 14000 : 0) + (state.solar ? 15000 : 0);
+        const lotLow = state.lot === "sloped" ? 15000 : 0;
+        const lotHigh = state.lot === "sloped" ? 28000 : 0;
+        const siteLow = lotLow + (state.utilities ? 9000 : 0) + (state.solar ? 11000 : 0);
+        const siteHigh = lotHigh + (state.utilities ? 14000 : 0) + (state.solar ? 15000 : 0);
 
         const totalLow = buildLow + permLow + siteLow;
         const totalHigh = buildHigh + permHigh + siteHigh;
         const midTotal = (totalLow + totalHigh) / 2;
 
-        const grossAnnual = state.rent * 12;
-        const netAnnual = grossAnnual * 0.85;
-        const netYield = (netAnnual / midTotal) * 100;
-        const paybackYrs = midTotal / netAnnual;
+        // San Diego comps equity lift (~1.08x to 1.22x added value)
+        const eqLow = totalLow * 1.08;
+        const eqHigh = totalHigh * 1.18;
 
-        return { t, f, buildLow, buildHigh, permLow, permHigh, siteLow, siteHigh, totalLow, totalHigh, grossAnnual, netYield, paybackYrs };
+        // Monthly operating expenses: 5% vacancy + 1.1%/yr Prop 13 supplemental tax on ADU + 1.0%/yr maint/ins
+        const monthlyVacancy = state.rent * 0.05;
+        const monthlyTaxAndMaint = (midTotal * 0.021) / 12;
+        const monthlyOps = monthlyVacancy + monthlyTaxAndMaint;
+
+        // Monthly debt service
+        let monthlyDebt = 0;
+        if (state.fin === "heloc") {
+          // 10-year interest-only HELOC draw at 8.0% APR
+          monthlyDebt = (midTotal * 0.08) / 12;
+        } else if (state.fin === "loan") {
+          // 30-year fixed at 7.25% APR (80% LTV financed, 20% down)
+          const principal = midTotal * 0.80;
+          const r = 0.0725 / 12;
+          const n = 360;
+          monthlyDebt = principal * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        }
+
+        const netMonthly = state.rent - monthlyOps - monthlyDebt;
+        const netAnnualCash = (state.rent - monthlyOps) * 12;
+        const cashYield = (netAnnualCash / midTotal) * 100;
+        const paybackYrs = netAnnualCash > 0 ? midTotal / netAnnualCash : 0;
+
+        const midBuild = (buildLow + buildHigh) / 2;
+        const midPerm = (permLow + permHigh) / 2;
+        const midSite = (siteLow + siteHigh) / 2;
+        const pctBuild = Math.round((midBuild / midTotal) * 100);
+        const pctPerm = Math.round((midPerm / midTotal) * 100);
+        const pctSite = Math.max(0, 100 - pctBuild - pctPerm);
+
+        return {
+          t, f, buildLow, buildHigh, permLow, permHigh, siteLow, siteHigh,
+          totalLow, totalHigh, eqLow, eqHigh, monthlyOps, monthlyDebt,
+          netMonthly, cashYield, paybackYrs, pctBuild, pctPerm, pctSite
+        };
       }
 
       function buildSummaryText(c) {
         const bedsText = state.beds === 0 ? "Studio" : state.beds + " Bed";
+        const finLabel = state.fin === "cash" ? "100% Cash" : (state.fin === "heloc" ? "HELOC (8.0% IO)" : "30-Yr Loan (7.25%, 20% down)");
+        const cfSign = c.netMonthly >= 0 ? "+" : "-";
         return [
           "San Diego ADU Project Estimate Brief",
           "------------------------------------",
@@ -834,14 +1016,11 @@
           "Build Type: " + c.t.label,
           "Floor Area: " + state.sqft.toLocaleString("en-US") + " sq ft (" + bedsText + ")",
           "Finish Level: " + c.f.label,
+          "Lot Condition: " + (state.lot === "sloped" ? "Sloped / Hillside" : "Flat / Standard"),
           "CA <750 sq ft Impact Fee Exempt: " + (state.sqft < 750 ? "Yes" : "No"),
-          "Included Allowances: " + [
-            state.permits ? "Plans & Permits" : null,
-            state.utilities ? "Utility Trenching" : null,
-            state.solar ? "Solar Package" : null
-          ].filter(Boolean).join(", "),
           "Estimated Turnkey Range: " + fmtUSD(c.totalLow) + " - " + fmtUSD(c.totalHigh),
-          "Projected San Diego Rent: " + fmtExact(state.rent) + "/mo (~" + c.paybackYrs.toFixed(1) + " yr simple payback)",
+          "Financing Mode: " + finLabel,
+          "Projected Rent: " + fmtExact(state.rent) + "/mo (Est. Net Cash Flow: " + cfSign + fmtExact(Math.abs(c.netMonthly)) + "/mo)",
           "",
           "I would like to schedule a site consultation with Rene Rivera to verify feasibility for my San Diego property."
         ].join("\n");
@@ -862,15 +1041,43 @@
 
         totalRange.textContent = fmtUSD(c.totalLow) + " - " + fmtUSD(c.totalHigh);
         timelineLabel.textContent = "Estimated design + build timeline: " + c.t.months;
+
+        barBuild.style.width = c.pctBuild + "%";
+        barPermits.style.width = c.pctPerm + "%";
+        barSite.style.width = c.pctSite + "%";
+
         bkSqft.textContent = state.sqft.toLocaleString("en-US") + " sq ft";
         bkBuild.textContent = fmtUSD(c.buildLow) + " - " + fmtUSD(c.buildHigh);
         bkPermits.textContent = fmtUSD(c.permLow) + " - " + fmtUSD(c.permHigh);
         bkSite.textContent = fmtUSD(c.siteLow) + " - " + fmtUSD(c.siteHigh);
+        bkEquity.textContent = "+" + fmtUSD(c.eqLow) + " - " + fmtUSD(c.eqHigh);
 
         rentLabel.textContent = fmtExact(state.rent) + " / mo";
-        roiGross.textContent = fmtExact(c.grossAnnual);
-        roiYield.textContent = c.netYield.toFixed(1) + "%";
-        roiPayback.textContent = c.paybackYrs.toFixed(1) + " yrs";
+        roiOps.textContent = fmtExact(c.monthlyOps) + "/mo";
+
+        if (state.fin === "cash") {
+          payLabel.textContent = "Debt Payment";
+          roiDebt.textContent = "$0/mo";
+          yieldLabel.textContent = "Net Yield / Payback";
+          roiPayback.textContent = c.cashYield.toFixed(1) + "% · " + c.paybackYrs.toFixed(1) + "y";
+          cashflowLabel.textContent = "Est. Net Monthly Income (Cash)";
+        } else if (state.fin === "heloc") {
+          payLabel.textContent = "HELOC (8% IO)";
+          roiDebt.textContent = fmtExact(c.monthlyDebt) + "/mo";
+          yieldLabel.textContent = "Unlevered Yield";
+          roiPayback.textContent = c.cashYield.toFixed(1) + "%";
+          cashflowLabel.textContent = "Est. Net Monthly Cash Flow";
+        } else {
+          payLabel.textContent = "Loan (20% Down)";
+          roiDebt.textContent = fmtExact(c.monthlyDebt) + "/mo";
+          yieldLabel.textContent = "Unlevered Yield";
+          roiPayback.textContent = c.cashYield.toFixed(1) + "%";
+          cashflowLabel.textContent = "Est. Net Monthly Cash Flow";
+        }
+
+        const isPos = c.netMonthly >= 0;
+        cashflowBanner.className = "cashflow-banner " + (isPos ? "pos" : "neg");
+        cashflowNum.textContent = (isPos ? "+" : "-") + fmtExact(Math.abs(c.netMonthly)) + " / mo";
 
         const subject = encodeURIComponent("San Diego ADU Estimate Inquiry (" + state.sqft + " sq ft " + c.t.label + ")");
         const body = encodeURIComponent(buildSummaryText(c));
@@ -892,7 +1099,7 @@
           state.sqft = p.sqft;
           state.beds = p.beds;
           state.finish = p.finish;
-          state.rent = BED_RENTS[p.beds];
+          state.rent = suggestedRent();
           sqftRange.value = String(p.sqft);
           rentRange.value = String(state.rent);
           syncGroup("[data-preset]", "preset", btn.dataset.preset);
@@ -919,7 +1126,7 @@
         btn.addEventListener("click", () => {
           state.beds = Number(btn.dataset.beds);
           state.presetName = null;
-          state.rent = BED_RENTS[state.beds];
+          state.rent = suggestedRent();
           rentRange.value = String(state.rent);
           syncGroup("[data-preset]", "preset", "");
           syncGroup("[data-beds]", "beds", state.beds);
@@ -937,19 +1144,43 @@
         });
       });
 
+      document.querySelectorAll("[data-lot]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.lot = btn.dataset.lot;
+          syncGroup("[data-lot]", "lot", state.lot);
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-fin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.fin = btn.dataset.fin;
+          syncGroup("[data-fin]", "fin", state.fin);
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-hood]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.hood = btn.dataset.hood;
+          state.rent = suggestedRent();
+          rentRange.value = String(state.rent);
+          syncGroup("[data-hood]", "hood", state.hood);
+          render();
+        });
+      });
+
       sqftRange.addEventListener("input", () => {
         state.sqft = Number(sqftRange.value);
         state.presetName = null;
         syncGroup("[data-preset]", "preset", "");
         render();
       });
-      rentRange.addEventListener("input", () => {
-        state.rent = Number(rentRange.value);
-        render();
-      });
+      rentRange.addEventListener("input", () => { state.rent = Number(rentRange.value); render(); });
       optPermits.addEventListener("change", () => { state.permits = optPermits.checked; render(); });
       optUtilities.addEventListener("change", () => { state.utilities = optUtilities.checked; render(); });
       optSolar.addEventListener("change", () => { state.solar = optSolar.checked; render(); });
+      printBtn.addEventListener("click", () => window.print());
 
       copyBtn.addEventListener("click", async () => {
         const text = buildSummaryText(compute());
@@ -958,6 +1189,15 @@
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
             ok = true;
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.cssText = "position:fixed;opacity:0;pointer-events:none;";
+            document.body.appendChild(ta);
+            ta.select();
+            ok = document.execCommand("copy");
+            document.body.removeChild(ta);
           }
         } catch (_e) { ok = false; }
         copyStatus.textContent = ok ? "Project brief copied to clipboard." : "Use Email This Estimate above to send your brief.";
