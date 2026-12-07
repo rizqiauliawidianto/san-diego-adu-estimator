@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>San Diego ADU Cost &amp; Rental ROI Estimator | Concept for West Coast Building &amp; Design</title>
+  <meta name="description" content="Interactive San Diego ADU build cost and rental payback estimator built as a concept prototype for West Coast Building & Design." />
+  <meta name="author" content="Rizqi Aulia Widianto" />
+  <meta name="theme-color" content="#0E4B82" />
+  <link rel="canonical" href="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230E4B82'/%3E%3Cpath%20d='M14%2034L32%2018l18%2016v16H14V34z'%20fill='none'%20stroke='%23FFFFFF'%20stroke-width='4.5'%20stroke-linejoin='round'/%3E%3Crect%20x='27'%20y='36'%20width='10'%20height='14'%20fill='%23F2A93B'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="San Diego ADU Cost &amp; Rental ROI Estimator" />
+  <meta property="og:description" content="Interactive turnkey build range, California 750 sq ft impact-fee check, and San Diego rental payback calculator." />
+  <meta property="og:url" content="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/" />
+  <meta property="og:image" content="https://rizqiauliawidianto.github.io/san-diego-adu-estimator/preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-2: #ECEAE2;
+      --navy: #0E4B82;
+      --navy-dark: #09355D;
+      --navy-soft: #E8F1FA;
+      --amber: #9E6208;
+      --amber-bg: #FEF4E2;
+      --amber-bar: #E89B24;
+      --ink: #15202B;
+      --ink2: #425263;
+      --ink3: #526273;
+      --line: #DCDAD2;
+      --control-border: #7E8A96;
+      --control-border-hover: #3D4E60;
+      --ok: #136B42;
+      --ok-bg: #E3F4EC;
+      --focus: #0E4B82;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Iowan Old Style", serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-s: 8px;
+      --r-m: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+    a[href], button, input, label { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .concept-bar {
+      background: var(--navy-dark);
+      color: #E8F1FA;
+      font-size: 0.8125rem;
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .concept-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .concept-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232, 155, 36, 0.22);
+      color: #FFD993;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .concept-links {
+      display: inline-flex;
+      gap: 14px;
+      font-size: 0.78125rem;
+    }
+    .concept-links a { color: #CBE2F7; text-decoration: underline; text-underline-offset: 3px; }
+    .concept-links a:hover { color: #FFFFFF; }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .nav {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1rem;
+      border-bottom: 3px solid var(--amber-bar);
+      flex: none;
+    }
+    .brand-name { font-weight: 700; font-size: 1rem; line-height: 1.2; }
+    .brand-sub { font-size: 0.78125rem; color: var(--ink3); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .phone-link {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+    }
+    .phone-link:hover { background: var(--surface-2); border-color: var(--control-border-hover); }
+
+    .hero {
+      padding: 36px 0 26px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: clamp(1.85rem, 3.8vw, 2.75rem);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      max-width: 780px;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--ink2);
+      max-width: 700px;
+      font-size: 0.96875rem;
+    }
+
+    /* Preset floor plans from West Coast Building & Design */
+    .presets-wrap {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .presets-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .presets-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.84375rem;
+      font-weight: 500;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), color 140ms var(--ease);
+    }
+    .preset-btn:hover { background: var(--navy-soft); border-color: var(--navy); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    /* Main two-column calculator layout */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: start;
+      padding-bottom: 56px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r-m);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .step-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step-block:last-child { border-bottom: 0; padding-bottom: 0; }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .step-title {
+      margin: 0;
+      font-size: 0.96875rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .step-val {
+      font-family: var(--mono);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+    }
+
+    /* Type & finish option cards */
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .opt-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .opt-grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .opt-btn {
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .opt-btn:hover { background: var(--surface-2); border-color: var(--control-border-hover); }
+    .opt-btn[aria-pressed="true"] {
+      background: var(--navy-soft);
+      border-color: var(--navy);
+      box-shadow: inset 0 0 0 1px var(--navy);
+    }
+    .opt-btn strong { font-size: 0.875rem; color: var(--ink); }
+    .opt-btn span { font-size: 0.75rem; color: var(--ink3); font-family: var(--mono); }
+
+    /* Range sliders */
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      accent-color: var(--navy);
+      margin: 4px 0;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ink3);
+      font-variant-numeric: tabular-nums;
+    }
+    .fee-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: var(--r-s);
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .fee-badge.exempt { background: var(--ok-bg); color: var(--ok); }
+    .fee-badge.standard { background: var(--amber-bg); color: var(--amber); }
+
+    /* Checkboxes */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .check-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--navy);
+      flex: none;
+    }
+    .check-cost {
+      font-family: var(--mono);
+      font-size: 0.78125rem;
+      color: var(--ink3);
+      white-space: nowrap;
+    }
+
+    /* Right sticky estimate & ROI summary panel */
+    .summary-card {
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--r-m);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .est-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink3);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .est-range {
+      margin: 4px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+      line-height: 1.15;
+      color: var(--navy-dark);
+      font-variant-numeric: tabular-nums;
+    }
+    .est-meta {
+      margin-top: 6px;
+      font-size: 0.84375rem;
+      color: var(--ink2);
+    }
+
+    .ledger {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      border-radius: var(--r-s);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      font-size: 0.84375rem;
+    }
+    .ledger-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ledger-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .ledger-k { color: var(--ink2); }
+    .ledger-v { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); text-align: right; }
+
+    /* Rental ROI sub-panel */
+    .roi-box {
+      padding: 16px;
+      border-radius: var(--r-s);
+      background: var(--navy-soft);
+      border: 1px solid #C6DCEF;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .roi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .roi-head strong { font-size: 0.90625rem; color: var(--navy-dark); }
+    .roi-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .metric {
+      background: var(--surface);
+      border: 1px solid #D3E3F2;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    .metric small { display: block; font-size: 0.72rem; color: var(--ink3); }
+    .metric b { font-family: var(--mono); font-size: 0.9375rem; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+    /* Actions */
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn-primary {
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: var(--r-s);
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background 140ms var(--ease);
+    }
+    .btn-primary:hover { background: var(--navy-dark); }
+    .btn-secondary {
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: var(--r-s);
+      border: 1px solid var(--control-border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .btn-secondary:hover { background: var(--surface-2); border-color: var(--control-border-hover); }
+    .copy-status {
+      font-family: var(--mono);
+      font-size: 0.78125rem;
+      color: var(--ok);
+      min-height: 18px;
+    }
+    .disclaimer {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--ink3);
+      line-height: 1.45;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 20px 0 28px;
+      font-size: 0.8125rem;
+      color: var(--ink3);
+    }
+    .foot-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .foot-inner a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .calc-grid { grid-template-columns: 1fr; }
+      .summary-card { position: static; }
+    }
+    @media (max-width: 560px) {
+      .wrap { padding: 0 16px; }
+      .opt-grid, .opt-grid.three, .opt-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .roi-metrics { grid-template-columns: 1fr; }
+      .card, .summary-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    <div class="concept-bar-inner">
+      <span><span class="concept-pill">CONCEPT PROTOTYPE</span> Built for West Coast Building &amp; Design (San Diego, CA)</span>
+      <span class="concept-links">
+        <a href="https://rizqiauliawidianto.github.io/" target="_blank" rel="noopener noreferrer">Built by Rizqi Aulia Widianto &#8599;</a>
+        <a href="https://github.com/rizqiauliawidianto/san-diego-adu-estimator" target="_blank" rel="noopener noreferrer">Source &#8599;</a>
+      </span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">WC</span>
+        <span>
+          <span class="brand-name">West Coast Building &amp; Design</span><br />
+          <span class="brand-sub">San Diego ADU &amp; Companion Unit Estimator</span>
+        </span>
+      </a>
+      <div class="nav-cta">
+        <a class="phone-link" href="tel:+16198235763">Call (619) 823-5763</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero">
+      <h1>Estimate your San Diego ADU build cost and monthly rental payback in 30 seconds.</h1>
+      <p class="hero-sub">
+        Pick one of West Coast Building &amp; Design's floor plans below or adjust square footage, build type, and finish tier to get a realistic San Diego planning range before booking your site visit with Rene Rivera.
+      </p>
+
+      <div class="presets-wrap">
+        <span class="presets-label">Quick-load floor plan presets</span>
+        <div class="presets-row" role="group" aria-label="Floor plan presets">
+          <button type="button" class="preset-btn" data-preset="friant" aria-pressed="false">Friant Residence (579 sq ft · 2bd)</button>
+          <button type="button" class="preset-btn" data-preset="ceja" aria-pressed="true">Ceja ADU (800 sq ft · 2bd)</button>
+          <button type="button" class="preset-btn" data-preset="cebulski" aria-pressed="false">Cebulski Unit (1,123 sq ft · 3bd)</button>
+          <button type="button" class="preset-btn" data-preset="carol" aria-pressed="false">Carol Companion (1,197 sq ft · 3bd)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-grid" aria-label="ADU cost and rental ROI calculator">
+      <!-- Left: Interactive configuration -->
+      <div class="card">
+        <div class="step-block">
+          <div class="step-head">
+            <h2 class="step-title">1. Build Type</h2>
+            <span class="step-val" id="typeRateLabel">$295-$375 / sq ft</span>
+          </div>
+          <div class="opt-grid" role="group" aria-label="ADU build type">
+            <button type="button" class="opt-btn" data-type="garage" aria-pressed="false">
+              <strong>Garage Conversion</strong>
+              <span>$215-$265 / sq ft</span>
+            </button>
+            <button type="button" class="opt-btn" data-type="attached" aria-pressed="false">
+              <strong>Attached ADU</strong>
+              <span>$260-$325 / sq ft</span>
+            </button>
+            <button type="button" class="opt-btn" data-type="detached" aria-pressed="true">
+              <strong>Detached Backyard ADU</strong>
+              <span>$295-$375 / sq ft</span>
+            </button>
+            <button type="button" class="opt-btn" data-type="twostory" aria-pressed="false">
+              <strong>2-Story / Over Garage</strong>
+              <span>$340-$425 / sq ft</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <label for="sqftRange" class="step-title">2. Floor Area (Sq. Ft.)</label>
+            <span class="step-val" id="sqftLabel">800 sq ft</span>
+          </div>
+          <input type="range" id="sqftRange" min="350" max="1200" step="10" value="800" />
+          <div class="range-ticks">
+            <span>350 sq ft (Studio)</span>
+            <span>750 sq ft (CA Fee Cap)</span>
+            <span>1,200 sq ft (Max)</span>
+          </div>
+          <div class="fee-badge standard" id="feeBadge" role="status" aria-live="polite">
+            750+ sq ft: Proportional San Diego development impact fees apply (est. $3,500-$8,500).
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <h2 class="step-title">3. Layout &amp; Finish Level</h2>
+          </div>
+          <div class="opt-grid four" role="group" aria-label="Bedroom count">
+            <button type="button" class="opt-btn" data-beds="0" aria-pressed="false"><strong>Studio</strong><span>1 Bath</span></button>
+            <button type="button" class="opt-btn" data-beds="1" aria-pressed="false"><strong>1 Bed</strong><span>1 Bath</span></button>
+            <button type="button" class="opt-btn" data-beds="2" aria-pressed="true"><strong>2 Beds</strong><span>2 Baths</span></button>
+            <button type="button" class="opt-btn" data-beds="3" aria-pressed="false"><strong>3 Beds</strong><span>2-3 Baths</span></button>
+          </div>
+          <div class="opt-grid three" role="group" aria-label="Interior finish level">
+            <button type="button" class="opt-btn" data-finish="standard" aria-pressed="false"><strong>Value Standard</strong><span>1.00x base</span></button>
+            <button type="button" class="opt-btn" data-finish="mid" aria-pressed="true"><strong>Coastal Mid-Range</strong><span>1.10x base</span></button>
+            <button type="button" class="opt-btn" data-finish="custom" aria-pressed="false"><strong>Custom Upgrade</strong><span>1.22x base</span></button>
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <h2 class="step-title">4. Soft Costs &amp; Site Allowances</h2>
+          </div>
+          <div class="check-list">
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="optPermits" checked />
+                <span>Architectural Plans, Title 24 &amp; City Permits</span>
+              </span>
+              <span class="check-cost">+$14k-$18k</span>
+            </label>
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="optUtilities" checked />
+                <span>Utility Trenching &amp; Separate Electrical Sub-Panel</span>
+              </span>
+              <span class="check-cost">+$9k-$14k</span>
+            </label>
+            <label class="check-row">
+              <span class="check-left">
+                <input type="checkbox" id="optSolar" checked />
+                <span>Solar Panel Package (CA Detached ADU Mandate)</span>
+              </span>
+              <span class="check-cost">+$11k-$15k</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Sticky Estimate & San Diego Rental ROI -->
+      <aside class="summary-card" aria-label="Live build estimate and rental ROI">
+        <div>
+          <div class="est-kicker">Estimated Turnkey Range (San Diego)</div>
+          <p class="est-range" id="totalRange" aria-live="polite">$293,600 - $377,000</p>
+          <div class="est-meta" id="timelineLabel">Estimated design + build timeline: 7-10 months</div>
+        </div>
+
+        <div class="ledger" aria-label="Cost breakdown">
+          <div class="ledger-row">
+            <span class="ledger-k">Construction (<span id="bkSqft">800 sq ft</span>)</span>
+            <span class="ledger-v" id="bkBuild">$259,600 - $330,000</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Plans, permits &amp; fees</span>
+            <span class="ledger-v" id="bkPermits">$17,500 - $26,500</span>
+          </div>
+          <div class="ledger-row">
+            <span class="ledger-k">Utilities &amp; solar</span>
+            <span class="ledger-v" id="bkSite">$20,000 - $29,000</span>
+          </div>
+        </div>
+
+        <div class="roi-box">
+          <div class="roi-head">
+            <label for="rentRange"><strong>San Diego Rental ROI Estimator</strong></label>
+            <span class="step-val" id="rentLabel">$3,100 / mo</span>
+          </div>
+          <input type="range" id="rentRange" min="1500" max="5000" step="50" value="3100" />
+          <div class="roi-metrics">
+            <div class="metric">
+              <small>Gross / Year</small>
+              <b id="roiGross">$37,200</b>
+            </div>
+            <div class="metric">
+              <small>Est. Net Yield</small>
+              <b id="roiYield">9.4%</b>
+            </div>
+            <div class="metric">
+              <small>Payback (Mid)</small>
+              <b id="roiPayback">10.6 yrs</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-stack">
+          <a class="btn-primary" id="emailEstimateLink" href="mailto:westcoastbuildinganddesign@gmail.com">Email This Estimate to Rene Rivera</a>
+          <button type="button" class="btn-secondary" id="copyBriefBtn">Copy Project Summary</button>
+          <div class="copy-status" id="copyStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+        </div>
+
+        <p class="disclaimer">
+          Illustrative San Diego planning ranges only (not a binding contractor bid). Final pricing depends on lot slope, soil/foundation conditions, utility run distance, and City of San Diego plan check.
+        </p>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <span>Concept prototype prepared for West Coast Building &amp; Design (San Diego, CA).</span>
+      <span>Designed &amp; built by <a href="https://rizqiauliawidianto.github.io/" target="_blank" rel="noopener noreferrer">Rizqi Aulia Widianto</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TYPES = {
+        garage:   { label: "Garage Conversion", low: 215, high: 265, months: "5-7 months", solarDefault: false },
+        attached: { label: "Attached ADU", low: 260, high: 325, months: "6-9 months", solarDefault: false },
+        detached: { label: "Detached Backyard ADU", low: 295, high: 375, months: "7-10 months", solarDefault: true },
+        twostory: { label: "2-Story / Over Garage", low: 340, high: 425, months: "9-12 months", solarDefault: true }
+      };
+
+      const FINISH = {
+        standard: { label: "Value Standard", mult: 1.00 },
+        mid:      { label: "Coastal Mid-Range", mult: 1.10 },
+        custom:   { label: "Custom Upgrade", mult: 1.22 }
+      };
+
+      const BED_RENTS = { 0: 1950, 1: 2450, 2: 3100, 3: 3850 };
+
+      const PRESETS = {
+        friant:   { name: "Friant Residence", type: "detached", sqft: 580, beds: 2, finish: "mid" },
+        ceja:     { name: "Ceja ADU", type: "detached", sqft: 800, beds: 2, finish: "mid" },
+        cebulski: { name: "Cebulski Companion Unit", type: "detached", sqft: 1120, beds: 3, finish: "mid" },
+        carol:    { name: "Carol Companion ADU", type: "detached", sqft: 1200, beds: 3, finish: "custom" }
+      };
+
+      const state = {
+        type: "detached",
+        sqft: 800,
+        beds: 2,
+        finish: "mid",
+        permits: true,
+        utilities: true,
+        solar: true,
+        rent: 3100,
+        presetName: "Ceja ADU"
+      };
+
+      const fmtUSD = (n) => "$" + Math.round(n / 100) * 100 === "$0" ? "$0" : "$" + (Math.round(n / 100) * 100).toLocaleString("en-US");
+      const fmtExact = (n) => "$" + Math.round(n).toLocaleString("en-US");
+
+      const sqftRange = document.getElementById("sqftRange");
+      const sqftLabel = document.getElementById("sqftLabel");
+      const typeRateLabel = document.getElementById("typeRateLabel");
+      const feeBadge = document.getElementById("feeBadge");
+      const optPermits = document.getElementById("optPermits");
+      const optUtilities = document.getElementById("optUtilities");
+      const optSolar = document.getElementById("optSolar");
+      const rentRange = document.getElementById("rentRange");
+      const rentLabel = document.getElementById("rentLabel");
+      const totalRange = document.getElementById("totalRange");
+      const timelineLabel = document.getElementById("timelineLabel");
+      const bkSqft = document.getElementById("bkSqft");
+      const bkBuild = document.getElementById("bkBuild");
+      const bkPermits = document.getElementById("bkPermits");
+      const bkSite = document.getElementById("bkSite");
+      const roiGross = document.getElementById("roiGross");
+      const roiYield = document.getElementById("roiYield");
+      const roiPayback = document.getElementById("roiPayback");
+      const emailLink = document.getElementById("emailEstimateLink");
+      const copyBtn = document.getElementById("copyBriefBtn");
+      const copyStatus = document.getElementById("copyStatus");
+
+      function compute() {
+        const t = TYPES[state.type];
+        const f = FINISH[state.finish];
+        const buildLow = state.sqft * t.low * f.mult;
+        const buildHigh = state.sqft * t.high * f.mult;
+
+        const impactLow = state.sqft < 750 ? 0 : 3500;
+        const impactHigh = state.sqft < 750 ? 0 : 8500;
+        const permLow = (state.permits ? 14000 : 0) + impactLow;
+        const permHigh = (state.permits ? 18000 : 0) + impactHigh;
+
+        const siteLow = (state.utilities ? 9000 : 0) + (state.solar ? 11000 : 0);
+        const siteHigh = (state.utilities ? 14000 : 0) + (state.solar ? 15000 : 0);
+
+        const totalLow = buildLow + permLow + siteLow;
+        const totalHigh = buildHigh + permHigh + siteHigh;
+        const midTotal = (totalLow + totalHigh) / 2;
+
+        const grossAnnual = state.rent * 12;
+        const netAnnual = grossAnnual * 0.85;
+        const netYield = (netAnnual / midTotal) * 100;
+        const paybackYrs = midTotal / netAnnual;
+
+        return { t, f, buildLow, buildHigh, permLow, permHigh, siteLow, siteHigh, totalLow, totalHigh, grossAnnual, netYield, paybackYrs };
+      }
+
+      function buildSummaryText(c) {
+        const bedsText = state.beds === 0 ? "Studio" : state.beds + " Bed";
+        return [
+          "San Diego ADU Project Estimate Brief",
+          "------------------------------------",
+          "Reference Plan: " + (state.presetName || "Custom"),
+          "Build Type: " + c.t.label,
+          "Floor Area: " + state.sqft.toLocaleString("en-US") + " sq ft (" + bedsText + ")",
+          "Finish Level: " + c.f.label,
+          "CA <750 sq ft Impact Fee Exempt: " + (state.sqft < 750 ? "Yes" : "No"),
+          "Included Allowances: " + [
+            state.permits ? "Plans & Permits" : null,
+            state.utilities ? "Utility Trenching" : null,
+            state.solar ? "Solar Package" : null
+          ].filter(Boolean).join(", "),
+          "Estimated Turnkey Range: " + fmtUSD(c.totalLow) + " - " + fmtUSD(c.totalHigh),
+          "Projected San Diego Rent: " + fmtExact(state.rent) + "/mo (~" + c.paybackYrs.toFixed(1) + " yr simple payback)",
+          "",
+          "I would like to schedule a site consultation with Rene Rivera to verify feasibility for my San Diego property."
+        ].join("\n");
+      }
+
+      function render() {
+        const c = compute();
+        sqftLabel.textContent = state.sqft.toLocaleString("en-US") + " sq ft";
+        typeRateLabel.textContent = "$" + c.t.low + "-$" + c.t.high + " / sq ft";
+
+        if (state.sqft < 750) {
+          feeBadge.className = "fee-badge exempt";
+          feeBadge.textContent = "Under 750 sq ft: Exempt from California development impact fees (Gov. Code 66324).";
+        } else {
+          feeBadge.className = "fee-badge standard";
+          feeBadge.textContent = "750+ sq ft: Proportional San Diego development impact fees apply (est. $3,500-$8,500).";
+        }
+
+        totalRange.textContent = fmtUSD(c.totalLow) + " - " + fmtUSD(c.totalHigh);
+        timelineLabel.textContent = "Estimated design + build timeline: " + c.t.months;
+        bkSqft.textContent = state.sqft.toLocaleString("en-US") + " sq ft";
+        bkBuild.textContent = fmtUSD(c.buildLow) + " - " + fmtUSD(c.buildHigh);
+        bkPermits.textContent = fmtUSD(c.permLow) + " - " + fmtUSD(c.permHigh);
+        bkSite.textContent = fmtUSD(c.siteLow) + " - " + fmtUSD(c.siteHigh);
+
+        rentLabel.textContent = fmtExact(state.rent) + " / mo";
+        roiGross.textContent = fmtExact(c.grossAnnual);
+        roiYield.textContent = c.netYield.toFixed(1) + "%";
+        roiPayback.textContent = c.paybackYrs.toFixed(1) + " yrs";
+
+        const subject = encodeURIComponent("San Diego ADU Estimate Inquiry (" + state.sqft + " sq ft " + c.t.label + ")");
+        const body = encodeURIComponent(buildSummaryText(c));
+        emailLink.href = "mailto:westcoastbuildinganddesign@gmail.com?subject=" + subject + "&body=" + body;
+      }
+
+      function syncGroup(selector, attr, activeVal) {
+        document.querySelectorAll(selector).forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset[attr] === String(activeVal)));
+        });
+      }
+
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          state.presetName = p.name;
+          state.type = p.type;
+          state.sqft = p.sqft;
+          state.beds = p.beds;
+          state.finish = p.finish;
+          state.rent = BED_RENTS[p.beds];
+          sqftRange.value = String(p.sqft);
+          rentRange.value = String(state.rent);
+          syncGroup("[data-preset]", "preset", btn.dataset.preset);
+          syncGroup("[data-type]", "type", state.type);
+          syncGroup("[data-beds]", "beds", state.beds);
+          syncGroup("[data-finish]", "finish", state.finish);
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-type]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.type = btn.dataset.type;
+          state.presetName = null;
+          state.solar = TYPES[state.type].solarDefault;
+          optSolar.checked = state.solar;
+          syncGroup("[data-preset]", "preset", "");
+          syncGroup("[data-type]", "type", state.type);
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-beds]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.beds = Number(btn.dataset.beds);
+          state.presetName = null;
+          state.rent = BED_RENTS[state.beds];
+          rentRange.value = String(state.rent);
+          syncGroup("[data-preset]", "preset", "");
+          syncGroup("[data-beds]", "beds", state.beds);
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-finish]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.finish = btn.dataset.finish;
+          state.presetName = null;
+          syncGroup("[data-preset]", "preset", "");
+          syncGroup("[data-finish]", "finish", state.finish);
+          render();
+        });
+      });
+
+      sqftRange.addEventListener("input", () => {
+        state.sqft = Number(sqftRange.value);
+        state.presetName = null;
+        syncGroup("[data-preset]", "preset", "");
+        render();
+      });
+      rentRange.addEventListener("input", () => {
+        state.rent = Number(rentRange.value);
+        render();
+      });
+      optPermits.addEventListener("change", () => { state.permits = optPermits.checked; render(); });
+      optUtilities.addEventListener("change", () => { state.utilities = optUtilities.checked; render(); });
+      optSolar.addEventListener("change", () => { state.solar = optSolar.checked; render(); });
+
+      copyBtn.addEventListener("click", async () => {
+        const text = buildSummaryText(compute());
+        let ok = false;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
+        } catch (_e) { ok = false; }
+        copyStatus.textContent = ok ? "Project brief copied to clipboard." : "Use Email This Estimate above to send your brief.";
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
